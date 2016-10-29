@@ -1,4 +1,3 @@
-todo<br/>
 The REMOVE directive must added to the end of a line :
 ```Powershell
   Write-Debug 'Test' #<%REMOVE%>
