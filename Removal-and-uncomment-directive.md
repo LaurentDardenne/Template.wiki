@@ -6,7 +6,7 @@ The UNCOMMENT directive must added to the beginning of a line :
 ```Powershell   
   #<%UNCOMMENT%>[FunctionalType('PathFile')]
    ...
- #<%UNCOMMENT%>Write-Debug 'Test'
+  Write-Debug 'Test' #<%REMOVE%>
 ```
 This  statements transform the previous lines 
 ```Powershell
@@ -17,5 +17,4 @@ to :
 ```Powershell
  [FunctionalType('PathFile')]
   ...
- Write-Debug 'Test'
 ```
