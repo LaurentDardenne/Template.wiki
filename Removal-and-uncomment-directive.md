@@ -1,7 +1,4 @@
-The REMOVE directive must added to the end of a line :
-```Powershell
-  Write-Debug 'Test' #<%REMOVE%>
-```
+The REMOVE directive must added to the end of a line.<br/>
 The UNCOMMENT directive must added to the beginning of a line :
 ```Powershell   
   #<%UNCOMMENT%>[FunctionalType('PathFile')]
