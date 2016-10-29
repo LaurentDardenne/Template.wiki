@@ -1,63 +1,56 @@
-todo<br/>
-    Cette fonction utilise les constructions suivantes :
-       . pour déclarer une directive : #<DEFINE %Nom_De_Directive_A%>
-       . pour annuler une directive :   #<UNDEF %Nom_De_Directive_A%>.
-.
-    Chacune de ces directives doit être placée en début de ligne et peut être
-    précédées d'un ou plusieurs caractères espaces ou tabulation.
-    Le nom de directive ne doit pas contenir d'espace ou de tabulation.
-.
-    Ces directives peuvent êtres imbriquées:
-     #<DEFINE %Nom_De_Directive_A%>
-
-      #<DEFINE %Nom_De_Directive_B%>
-      #<UNDEF %Nom_De_Directive_B%>
-
-     #<UNDEF %Nom_De_Directive_A%>
-.
-    Par principe la construction suivante n'est pas autorisée :
-     #<DEFINE %Nom_De_Directive_A%>
-
-      #<DEFINE %Nom_De_Directive_B%>
-      #<UNDEF %Nom_De_Directive_A%>  #fin de directive erronée
-
-     #<UNDEF %Nom_De_Directive_B%>
-.
-    Ni celle-ci :
-     #<DEFINE %Nom_De_Directive_A%>
-
-      #<UNDEF %Nom_De_Directive_B%>
-      #<DEFINE %Nom_De_Directive_B%>
-
-     #<UNDEF %Nom_De_Directive_A%>
-.
-    La présence de directives DEFINE ou UNDEF orpheline génére une erreur.
+todo <br/>
+To set a directive    : \#&lt;DEFINE %Directive_Name%&gt;<br/>
+To cancel a directive : \#&lt;UNDEF %Directive_Name%&gt;<br/>
 <br/>
----- 
-<br/>
- $Code=@'
-      Function Test-Directive {
-        Write-Host "Test"
-       #<DEFINE %DEBUG%>
-        Write-Debug "$DebugPreference"
-       #<UNDEF %DEBUG%>
-      }
-    '@ > C:\Temp\Test1.PS1
+You can choose any word for a directive name, except : 'Remove','Include' et 'Uncomment'<br/>
 
-    Get-Content C:\Temp\Test1.PS1 -ReadCount 0|
-     Edit-Template -Clean
-.
-    Description
-    -----------
-    La première instruction crée un fichier contenant du code, dans lequel on
-    déclare une directive DEBUG. La seconde instruction lit le fichier en
-    une seule étape, car on indique à l'aide du paramétre -ReadCount de
-    récupèrer un tableau de chaînes. Le paramétre Clean filtrera toutes les
-    lignes contenant une directive, ainsi configuré le code transformé
-    correspondra à ceci :
+Each of these directives must be placed at the start line and may be preceded by one or more spaces or tab characters.<br/>
+The directive name should not contain spaces or tabs.<br/>
+Directives may nested beings :
+```Powershell
+  #<DEFINE %Nom_De_Directive_A%>
 
-      Function Test-Directive {
-        Write-Host "Test"
-        Write-Debug "$ErrorActionPreference"
-      }
+  #<DEFINE %Nom_De_Directive_B%>
+  #<UNDEF %Nom_De_Directive_B%>
 
+ #<UNDEF %Nom_De_Directive_A%>
+```
+This in not allowed :
+```Powershell
+ #<DEFINE %Nom_De_Directive_A%>
+
+ #<DEFINE %Nom_De_Directive_B%>
+ #<UNDEF %Nom_De_Directive_A%>  #End of directive erroneous
+
+ #<UNDEF %Nom_De_Directive_B%>
+```
+Nor it :
+```Powershell
+ #<DEFINE %Nom_De_Directive_A%>
+
+ #<UNDEF %Nom_De_Directive_B%>
+ #<DEFINE %Nom_De_Directive_B%>
+
+ #<UNDEF %Nom_De_Directive_A%>
+```
+The presence of orphan directives DEFINE or UNDEF generate an error.<br/>
+```Powershell
+@'
+ Function Test-Directive {
+  Write-Host "Test"
+  #<DEFINE %DEBUG%>
+   Write-Debug "$DebugPreference"
+  #<UNDEF %DEBUG%>
+ }
+'@ > C:\Temp\Test1.PS1
+
+Get-Content C:\Temp\Test1.PS1 -ReadCount 0|
+ Edit-Template -Clean
+```
+Le paramètre Clean filtrera toutes les lignes contenant une directive, ainsi configuré le code transformé correspondra à ceci :
+```Powershell
+ Function Test-Directive {
+   Write-Host "Test"
+   Write-Debug "$ErrorActionPreference"
+ }
+```
