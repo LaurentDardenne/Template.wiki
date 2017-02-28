@@ -1,6 +1,6 @@
 The directive _ScriptBlock_ run Powershell code.
 
-By example, under Powershell v5, this text is transformed :
+By example this text :
 ```Powershell
 Cd .\Demos
 $File="$env:temp\Code.T.PS1"
@@ -22,7 +22,16 @@ Write 'Text before the directive'
 Write 'Text after the directive'
 '@ > $File
 ```
-To
+with this statements : 
+```Powershell
+#code generation for Powershell version 5
+Get-Content -Path $File  -ReadCount 0 -Encoding UTF8|
+ Edit-Template -ConditionnalsKeyWord  "V3"|
+ Edit-Template -Clean|
+ Out-string|
+ Edit-String -Setting  $TemplateDefaultSettings
+```
+is transformed to :
 ```Powershell
 Write 'Text before the directive'
 class ProcessLight
@@ -38,24 +47,5 @@ class ProcessLight
 } #ProcessLight
 Write 'Text after the directive'
 ```
-And with Powershell v3, the text is transformed to :
-```Powershell
-Write 'Text before the directive'
-Function New-ProcessLight{
-param(
-         [Parameter(Mandatory=$True,position=0)]
-        $Name,
-         [Parameter(Mandatory=$True,position=1)]
-        $VirtualMemorySize
-)
+**Unlike the conditional directives of the programming languages, this function reverses the behavior, we specify the names of directives that we want to delete.**
 
-  [pscustomobject]@{
-    PSTypeName='ProcessLight';
-    Name=$Name;
-    VirtualMemorySize=$VirtualMemorySize;
-   }
-
-
-}# New-ProcessLight
-Write 'Text after the directive'
-```
