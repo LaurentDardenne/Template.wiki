@@ -17,7 +17,7 @@ Transform the main.ps1 file :
 to :
 ```powershell
 Write-Host 'Before the directive'
-Write-Host "Insertion du contenus du fichier 'C:\Temp\Test.ps1'"
+Write-Host "Inserting the file contents 'C:\Temp\Test.ps1'"
 Write-Host 'After the directive'
 ```
 ```powershell
