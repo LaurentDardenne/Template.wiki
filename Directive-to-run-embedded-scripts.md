@@ -47,5 +47,4 @@ class ProcessLight
 } #ProcessLight
 Write 'Text after the directive'
 ```
-**Unlike the conditional directives of the compiled languages, this function reverses the behavior, we specify the names of directives that we want to delete.**
 
