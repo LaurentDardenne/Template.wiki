@@ -1,6 +1,5 @@
 Unlike the conditional directives of programming languages the function _Edit-Template _reverses the behavior, the directives specify the code to be deleted.
 
-todo <br/>
 To set a directive    : \#&lt;DEFINE %Directive_Name%&gt;<br/>
 To cancel a directive : \#&lt;UNDEF %Directive_Name%&gt;<br/>
 <br/>
