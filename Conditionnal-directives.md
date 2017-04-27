@@ -53,6 +53,6 @@ The '-Clean' parameter will filter all lines containing a statement of a directi
 ```Powershell
  Function Test-Directive {
    Write-Host "Test"
-   Write-Debug "$ErrorActionPreference"
+   Write-Debug "$DebugPreference"
  }
 ```
