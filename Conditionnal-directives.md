@@ -49,7 +49,7 @@ The presence of orphan directives DEFINE or UNDEF generate an error.<br/>
 Get-Content C:\Temp\Test1.PS1 -ReadCount 0|
  Edit-Template -Clean
 ```
-The '-Clean' parameter will filter all lines containing a directive, so configured the transformed code will match this:
+The '-Clean' parameter will filter all lines containing a statement of a directive (DEFINE or UNDEF), so configured the transformed code will match this:
 ```Powershell
  Function Test-Directive {
    Write-Host "Test"
