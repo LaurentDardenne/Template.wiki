@@ -1,3 +1,5 @@
+Unlike the conditional directives of programming languages the function _Edit-Template _reverses the behavior, the directives specify the code to be deleted.
+
 todo <br/>
 To set a directive    : \#&lt;DEFINE %Directive_Name%&gt;<br/>
 To cancel a directive : \#&lt;UNDEF %Directive_Name%&gt;<br/>
@@ -6,32 +8,33 @@ You can choose any word for a directive name, except : 'Remove','Include' et 'Un
 
 Each of these directives must be placed at the start line and may be preceded by one or more spaces or tab characters.<br/>
 The directive name should not contain spaces or tabs.<br/>
+<br/>
 Directives may nested beings :
 ```Powershell
-  #<DEFINE %Nom_De_Directive_A%>
+  #<DEFINE %Directive_Name_A%>
 
-  #<DEFINE %Nom_De_Directive_B%>
-  #<UNDEF %Nom_De_Directive_B%>
+  #<DEFINE %Directive_Name_B%>
+  #<UNDEF %Directive_Name_B%>
 
- #<UNDEF %Nom_De_Directive_A%>
+  #<UNDEF %Directive_Name_A%>
 ```
 This in not allowed :
 ```Powershell
- #<DEFINE %Nom_De_Directive_A%>
+ #<DEFINE %Directive_Name_A%>
 
- #<DEFINE %Nom_De_Directive_B%>
- #<UNDEF %Nom_De_Directive_A%>  #End of directive erroneous
+ #<DEFINE %Directive_Name_B%>
+ #<UNDEF %Directive_Name_A%>  #End of directive erroneous
 
- #<UNDEF %Nom_De_Directive_B%>
+ #<UNDEF %Directive_Name_B%>
 ```
 Nor it :
 ```Powershell
- #<DEFINE %Nom_De_Directive_A%>
+ #<DEFINE %Directive_Name_A%>
 
- #<UNDEF %Nom_De_Directive_B%>
- #<DEFINE %Nom_De_Directive_B%>
+ #<UNDEF %Directive_Name_B%>
+ #<DEFINE %Directive_Name_B%>
 
- #<UNDEF %Nom_De_Directive_A%>
+ #<UNDEF %Directive_Name_A%>
 ```
 The presence of orphan directives DEFINE or UNDEF generate an error.<br/>
 ```Powershell
@@ -47,7 +50,7 @@ The presence of orphan directives DEFINE or UNDEF generate an error.<br/>
 Get-Content C:\Temp\Test1.PS1 -ReadCount 0|
  Edit-Template -Clean
 ```
-Le paramètre Clean filtrera toutes les lignes contenant une directive, ainsi configuré le code transformé correspondra à ceci :
+The '-Clean' parameter will filter all lines containing a directive, so configured the transformed code will match this:
 ```Powershell
  Function Test-Directive {
    Write-Host "Test"
